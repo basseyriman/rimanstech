@@ -15,11 +15,15 @@ export default function TermsPage() {
           offer until we confirm a statement of work in writing.
         </p>
         <p>
-          Studio products: the Young AI Explorers book is sold via Amazon.
-          AI Quest’s physical edition will be sold via Amazon when listed.
-          Digital platforms (Young AI Explorer, Younger AI Explorer, AI Quest
-          digital) are offered under access terms we will share when we open
-          an account for you.
+          Studio products: VoiceDress is a live AI styling product at
+          voicedress.com. AlzDetect is a live research platform for MRI
+          analysis at alzdetect.live — not a certified medical device and not
+          a diagnostic product; use of that platform is governed by its own
+          terms. Young AI Explorers is a physical book sold via Amazon
+          and a global learning platform for children (Young AI Explorer).
+          AI Quest exists as physical playing cards (Engineer Edition, available)
+          and as a digital edition at aiquestgame.com. Use of the digital
+          edition is governed by the terms on that site.
         </p>
         <p>
           Client work is governed by the agreement we sign with you. Nothing

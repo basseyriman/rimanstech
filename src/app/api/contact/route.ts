@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { sendBriefEmail } from "@/lib/email";
+import { saveInquiry } from "@/lib/firebase";
 
 type Body = {
   name?: string;
@@ -30,32 +32,16 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
   }
 
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const supabaseKey =
-    process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  try {
+    await sendBriefEmail({ name, email, organisation, intent, message });
+  } catch {
+    return NextResponse.json({ error: "Could not send enquiry" }, { status: 502 });
+  }
 
-  if (supabaseUrl && supabaseKey) {
-    const res = await fetch(`${supabaseUrl}/rest/v1/inquiries`, {
-      method: "POST",
-      headers: {
-        apikey: supabaseKey,
-        Authorization: `Bearer ${supabaseKey}`,
-        "Content-Type": "application/json",
-        Prefer: "return=minimal",
-      },
-      body: JSON.stringify({
-        name,
-        email,
-        organisation,
-        intent,
-        message,
-        created_at: new Date().toISOString(),
-      }),
-    });
-
-    if (!res.ok) {
-      return NextResponse.json({ error: "Could not store inquiry" }, { status: 502 });
-    }
+  try {
+    await saveInquiry({ name, email, organisation, intent, message });
+  } catch {
+    return NextResponse.json({ error: "Could not store inquiry" }, { status: 502 });
   }
 
   return NextResponse.json({ ok: true });

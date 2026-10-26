@@ -5,15 +5,17 @@ import { useSearchParams } from "next/navigation";
 import { products, services, site } from "@/lib/site";
 
 const intents = [
-  { value: "general", label: "A new engagement" },
+  { value: "general", label: "A new project" },
+  { value: "research", label: "Research collaboration" },
   ...services.map((s) => ({ value: s.slug, label: s.title })),
   ...products.map((p) => ({
     value: p.slug,
     label: `Product — ${p.title}`,
   })),
-  { value: "ai-quest-digital", label: "AI Quest digital edition" },
-  { value: "young-ai-explorers-book", label: "Young AI Explorers — classroom copies" },
-  { value: "young-ai-explorer-schools", label: "Young AI Explorer for schools" },
+  { value: "ai-quest-digital", label: "AI Quest — digital edition on computer" },
+  { value: "ai-quest-physical", label: "AI Quest — physical Engineer Edition" },
+  { value: "young-ai-explorers-book", label: "Young AI Explorers — classroom copies of the book" },
+  { value: "young-ai-explorer-schools", label: "Young AI Explorers platform for schools" },
   { value: "partnership", label: "Partnership or press" },
 ];
 

@@ -5,22 +5,21 @@ import { products } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Products",
   description:
-    "AI Quest, Young AI Explorers on Amazon, the Young AI Explorer platform for ages 9–14, and Younger AI Explorer — products from RimansTech Industries.",
+    "Products by RimansTech: AlzDetect, Pointly, VoiceDress, Young AI Explorers as a book and a live platform, and AI Quest in two editions.",
 };
 
 export default function ProductsPage() {
   return (
     <>
       <PageIntro
-        kicker="Studio products"
-        title="Things you can buy, play, and learn from."
-        text="Yes — our products live here. A services house that also ships a card game, a book, and a learning world is showing you the standard it holds itself to. Physical editions go through Amazon. Platforms open from this atelier."
+        kicker="Products by RimansTech"
+        title="Things you can hold, play, and use."
+        text="AlzDetect is a live research platform for explainable MRI analysis. Pointly is a live browser guide at gopointly.com. VoiceDress is live. Young AI Explorers is a book on Amazon and a live learning platform. AI Quest is a live digital game and a 240-card Engineer Edition, ready and available."
       />
       <section className="mx-auto max-w-7xl px-5 pb-24 sm:px-8">
         <div className="grid gap-6 md:grid-cols-2">
-          <ProductCard product={products[0]} featured />
-          {products.slice(1).map((product) => (
-            <ProductCard key={product.slug} product={product} />
+          {products.map((product) => (
+            <ProductCard key={product.slug} product={product} large />
           ))}
         </div>
       </section>

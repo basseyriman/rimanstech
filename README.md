@@ -16,6 +16,18 @@ npm install
 npm run dev
 ```
 
+## Atelier assistant
+
+A streaming chat widget on every page. Paste `OPENAI_API_KEY` into `.env.local` (copy from `.env.example`) and restart `npm run dev`.
+
+Optional: `RESEND_API_KEY` emails briefs from `/contact`. Turnstile keys, if set, gate the chat API.
+
+## Contact / Firebase
+
+Briefs from `/contact` are emailed with Resend and stored in Firestore collection `inquiries`.
+
+Firestore rules must allow **create** on `inquiries` only. See the site assistant for the exact rules snippet.
+
 ## Contact / Supabase
 
 The contact form posts to `/api/contact`. When you have a Supabase project:

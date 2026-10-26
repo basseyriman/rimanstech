@@ -41,7 +41,7 @@ export function SiteHeader() {
             href="/contact"
             className="hidden rounded-full bg-gold px-4 py-2 text-[10px] font-medium tracking-[0.2em] uppercase text-[#1c1915] transition-colors hover:bg-gold-bright sm:inline-flex"
           >
-            Start a brief
+            Start a project
           </Link>
           <button
             type="button"
@@ -71,7 +71,7 @@ export function SiteHeader() {
               onClick={() => setOpen(false)}
               className="mt-2 inline-flex w-fit rounded-full bg-gold px-4 py-2 text-[10px] tracking-[0.2em] uppercase text-[#1c1915]"
             >
-              Start a brief
+              Start a project
             </Link>
           </nav>
         </div>

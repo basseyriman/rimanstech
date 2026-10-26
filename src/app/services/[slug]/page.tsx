@@ -26,7 +26,7 @@ export default async function ServicePage({ params }: Props) {
   const service = getService(slug);
   if (!service) notFound();
 
-  const others = services.filter((s) => s.slug !== service.slug).slice(0, 3);
+  const others = services.filter((s) => s.slug !== service.slug);
 
   return (
     <>
@@ -62,7 +62,7 @@ export default async function ServicePage({ params }: Props) {
           ))}
           <div className="mt-10">
             <ButtonLink href={`/contact?intent=${service.slug}`}>
-              Start a {service.title.toLowerCase()} brief
+              Start a project
             </ButtonLink>
           </div>
         </article>
@@ -73,6 +73,19 @@ export default async function ServicePage({ params }: Props) {
             </p>
             <ul className="mt-5 space-y-3 text-sm leading-6 text-fg/85">
               {service.deliverables.map((item) => (
+                <li key={item} className="flex gap-3">
+                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-gold" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-sm border border-line bg-bg-elev p-7">
+            <p className="text-[11px] tracking-[0.22em] uppercase text-gold">
+              Also in this practice
+            </p>
+            <ul className="mt-5 space-y-3 text-sm leading-6 text-fg/85">
+              {service.includes.map((item) => (
                 <li key={item} className="flex gap-3">
                   <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-gold" />
                   {item}

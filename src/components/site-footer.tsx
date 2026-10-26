@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import { CookiePreferencesButton } from "@/components/cookie-consent";
 import { Logo } from "@/components/logo";
-import { products, services, site } from "@/lib/site";
+import { companyPillars, products, site } from "@/lib/site";
 
 export function SiteFooter() {
   return (
@@ -10,9 +11,8 @@ export function SiteFooter() {
         <div className="md:col-span-4">
           <Logo />
           <p className="mt-6 max-w-sm text-sm leading-7 text-muted">
-            A London atelier for software, intelligence, and products. We build
-            for organisations — and we ship the work we would put our own name
-            on.
+            {site.line} A product-led AI and technology company: we research,
+            build and commercialise intelligent digital products.
           </p>
           <p className="mt-6 text-[11px] tracking-[0.22em] uppercase text-gold">
             {site.location}
@@ -20,30 +20,38 @@ export function SiteFooter() {
         </div>
         <div className="md:col-span-2">
           <p className="text-[11px] tracking-[0.22em] uppercase text-muted">
-            Services
+            Company
           </p>
           <ul className="mt-4 space-y-3">
-            {services.map((s) => (
-              <li key={s.slug}>
+            {companyPillars.map((p) => (
+              <li key={p.id}>
                 <Link
-                  href={`/services/${s.slug}`}
+                  href={p.href}
                   className="text-sm text-fg/80 transition-colors hover:text-gold"
                 >
-                  {s.title}
+                  {p.title}
                 </Link>
               </li>
             ))}
+            <li>
+              <Link
+                href="/work"
+                className="text-sm text-fg/80 transition-colors hover:text-gold"
+              >
+                Selected work
+              </Link>
+            </li>
           </ul>
         </div>
         <div className="md:col-span-3">
           <p className="text-[11px] tracking-[0.22em] uppercase text-muted">
-            Studio products
+            Products
           </p>
           <ul className="mt-4 space-y-3">
             {products.map((p) => (
               <li key={p.slug}>
                 <Link
-                  href={`/products/${p.slug}`}
+                  href={p.pageHref ?? `/products/${p.slug}`}
                   className="text-sm text-fg/80 transition-colors hover:text-gold"
                 >
                   {p.title}
@@ -54,9 +62,19 @@ export function SiteFooter() {
         </div>
         <div className="md:col-span-3">
           <p className="text-[11px] tracking-[0.22em] uppercase text-muted">
-            Atelier
+            Studio
           </p>
           <ul className="mt-4 space-y-3 text-sm">
+            <li>
+              <Link href="/research" className="hover:text-gold">
+                Research
+              </Link>
+            </li>
+            <li>
+              <Link href="/services" className="hover:text-gold">
+                Product engineering
+              </Link>
+            </li>
             <li>
               <Link href="/about" className="hover:text-gold">
                 About
@@ -64,7 +82,7 @@ export function SiteFooter() {
             </li>
             <li>
               <Link href="/contact" className="hover:text-gold">
-                Contact
+                Start a project
               </Link>
             </li>
             <li>
@@ -103,6 +121,7 @@ export function SiteFooter() {
             <Link href="/privacy" className="hover:text-gold">
               Privacy
             </Link>
+            <CookiePreferencesButton />
             <Link href="/terms" className="hover:text-gold">
               Terms
             </Link>

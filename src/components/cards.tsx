@@ -23,8 +23,18 @@ export function ServiceCard({ service }: { service: Service }) {
         </p>
         <h3 className="font-serif mt-3 text-2xl text-fg">{service.title}</h3>
         <p className="mt-3 text-sm leading-6 text-muted">{service.summary}</p>
+        <ul className="mt-4 space-y-1.5">
+          {service.includes.map((item) => (
+            <li
+              key={item}
+              className="text-[11px] leading-5 tracking-[0.04em] text-muted/90"
+            >
+              {item}
+            </li>
+          ))}
+        </ul>
         <span className="mt-6 text-[10px] tracking-[0.2em] uppercase text-fg/70 group-hover:text-gold">
-          View the service →
+          View this practice →
         </span>
       </div>
     </Link>
@@ -34,28 +44,48 @@ export function ServiceCard({ service }: { service: Service }) {
 export function ProductCard({
   product,
   featured,
+  large,
 }: {
   product: Product;
   featured?: boolean;
+  large?: boolean;
 }) {
+  const image = product.cardImage ?? product.image;
+  const imageAlt = product.cardImageAlt ?? product.imageAlt;
+  const shot = product.cardShot ?? product.shot;
+
   return (
     <Link
-      href={`/products/${product.slug}`}
+      href={product.pageHref ?? `/products/${product.slug}`}
       className={`group flex flex-col overflow-hidden rounded-sm border border-line bg-bg-elev transition-colors hover:border-gold ${
         featured ? "md:col-span-2 md:grid md:grid-cols-2" : ""
       }`}
     >
       <div
-        className={`relative overflow-hidden ${
-          featured ? "aspect-[16/10] md:aspect-auto md:min-h-[320px]" : "aspect-[4/3]"
+        className={`relative overflow-hidden bg-bg ${
+          featured
+            ? "aspect-[16/10] md:aspect-auto md:min-h-[320px]"
+            : large
+              ? "aspect-[5/4] min-h-[280px] md:min-h-[440px]"
+              : "aspect-[4/3]"
         }`}
       >
         <Image
-          src={product.image}
-          alt={product.imageAlt}
+          src={image}
+          alt={imageAlt}
           fill
-          sizes={featured ? "(max-width: 768px) 100vw, 70vw" : "(max-width: 768px) 100vw, 33vw"}
-          className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+          sizes={
+            featured || large
+              ? "(max-width: 768px) 100vw, 50vw"
+              : "(max-width: 768px) 100vw, 33vw"
+          }
+          className={
+            shot === "object"
+              ? large
+                ? "object-contain"
+                : "object-contain p-3"
+              : "object-cover object-center"
+          }
         />
       </div>
       <div className="flex flex-col justify-center p-6 md:p-8">

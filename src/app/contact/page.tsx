@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Start a brief with RimansTech Industries — services, products, schools, and partnerships.",
+    "Start a project with RimansTech Industries — products, research, schools, and selected product engineering.",
 };
 
 export default function ContactPage() {
@@ -28,7 +28,7 @@ export default function ContactPage() {
             Contact
           </p>
           <h1 className="font-serif mt-4 text-5xl text-[#f3eee6] sm:text-6xl">
-            Write to the atelier.
+            Have an idea? Let&apos;s build it.
           </h1>
         </div>
       </section>
@@ -36,9 +36,9 @@ export default function ContactPage() {
       <section className="mx-auto grid max-w-7xl gap-16 px-5 py-20 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <p className="text-sm leading-7 text-muted">
-            Tell us what should exist. A platform, an integration, a prototype,
-            a classroom set of books, a waitlist for AI Quest — we read
-            everything that arrives.
+            Tell us what should exist. A product, an MVP, a model, a platform,
+            an automation, a classroom edition, the AI Quest physical deck — we
+            read everything that arrives.
           </p>
           <dl className="mt-10 space-y-6 text-sm">
             <div>

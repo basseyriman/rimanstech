@@ -22,9 +22,20 @@ export default function PrivacyPage() {
           you may ask us to delete your enquiry at {site.email}.
         </p>
         <p>
-          This site may use essential hosting logs. Product purchases of
-          physical goods (the Young AI Explorers book, and AI Quest when listed)
-          are completed on Amazon and are governed by Amazon’s privacy policy.
+          This site uses essential hosting logs and a preference stored in your
+          browser (localStorage) so we remember whether you accepted or declined
+          optional analytics. We do not set traditional advertising cookies.
+          The atelier assistant keeps the current conversation in this browser
+          session. Product purchases of physical goods (the Young AI Explorers
+          book) are completed on Amazon and are governed by Amazon’s privacy
+          policy. AlzDetect at alzdetect.live is a separate research platform;
+          this site does not collect scans, symptoms, or other personal medical
+          information.
+        </p>
+        <p>
+          You can change your mind by clearing site data for rimanstech.com in
+          your browser. Optional analytics are not loaded unless you press
+          Accept on the banner.
         </p>
         <p>Questions: {site.email}.</p>
       </div>

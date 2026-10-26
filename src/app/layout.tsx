@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Geist, Geist_Mono } from "next/font/google";
+import { ChatWidget } from "@/components/chat/chat-widget";
+import { CookieConsent } from "@/components/cookie-consent";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -55,6 +57,8 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: site.name,
+  slogan: site.line,
+  description: site.description,
   url: site.url,
   email: site.email,
   founder: site.founder,
@@ -63,7 +67,14 @@ const jsonLd = {
     addressLocality: "London",
     addressCountry: "GB",
   },
-  sameAs: [site.linkedin, site.github],
+  sameAs: [
+    site.linkedin,
+    site.github,
+    site.voicedress,
+    site.youngAiExplorers,
+    site.aiQuest,
+    site.alzdetect,
+  ],
 };
 
 export default function RootLayout({
@@ -76,6 +87,7 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${display.variable} h-full antialiased`}
+      data-scroll-behavior="smooth"
     >
       <body className="flex min-h-full flex-col bg-bg text-fg">
         <script
@@ -87,6 +99,8 @@ export default function RootLayout({
           <SiteHeader />
           <main className="flex flex-1 flex-col">{children}</main>
           <SiteFooter />
+          <ChatWidget />
+          <CookieConsent />
         </ThemeProvider>
       </body>
     </html>

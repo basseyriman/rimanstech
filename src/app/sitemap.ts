@@ -5,8 +5,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const staticRoutes = [
     "",
-    "/services",
     "/products",
+    "/ai-quest",
+    "/research",
+    "/research/alzdetect",
+    "/work",
+    "/services",
     "/about",
     "/contact",
     "/privacy",
@@ -23,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
     })),
     ...products.map((p) => ({
-      url: `${site.url}/products/${p.slug}`,
+      url: `${site.url}${p.pageHref ?? `/products/${p.slug}`}`,
       lastModified: now,
     })),
   ];

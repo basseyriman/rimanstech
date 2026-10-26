@@ -1,19 +1,31 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowDownRight } from "lucide-react";
 import { ButtonLink } from "@/components/button-link";
-import { ProductCard, ServiceCard } from "@/components/cards";
-import { processSteps, products, services, site } from "@/lib/site";
+import { ProductCard } from "@/components/cards";
+import {
+  caseStudies,
+  companyPillars,
+  principles,
+  products,
+  researchItems,
+  site,
+} from "@/lib/site";
 
 const marquee = [
-  "Software Development",
-  "AI Integration",
-  "Intelligent Workflows",
-  "Computer Vision",
-  "MVP & Prototype",
-  "AI Strategy",
-  "AI Quest",
+  "AlzDetect",
+  "Pointly",
+  "VoiceDress",
   "Young AI Explorers",
+  "AI Quest",
+  "Explainable AI",
 ];
+
+const selectedWork = caseStudies.filter((item) => item.kind === "build");
+const homeProducts = products.filter(
+  (product) =>
+    product.slug === "alzdetect" || product.slug === "pointly",
+);
 
 export default function HomePage() {
   return (
@@ -30,27 +42,30 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/25" />
         <div className="relative mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-end px-5 pb-16 pt-32 sm:px-8 sm:pb-24">
           <p className="animate-fade-up text-[11px] tracking-[0.32em] uppercase text-[#d4af77]">
-            London · Atelier for intelligence
+            London · {site.line}
           </p>
           <h1 className="font-serif animate-fade-up delay-1 mt-5 max-w-4xl text-5xl leading-[0.95] text-[#f3eee6] sm:text-7xl lg:text-8xl">
-            {site.tagline}
+            We build intelligent technology.
           </h1>
-          <p className="animate-fade-up delay-2 mt-6 max-w-xl text-base leading-8 text-[#f3eee6]/75 sm:text-lg">
-            RimansTech Industries designs software, embeds AI, and ships products
-            of its own — from enterprise systems to the games and books that
-            teach the next generation how intelligence works.
+          <p className="animate-fade-up delay-2 mt-6 max-w-2xl text-base leading-8 text-[#f3eee6]/75 sm:text-lg">
+            Products RimansTech researches, builds and ships under its own
+            name — then selected engineering when the work is a fit.
           </p>
           <div className="animate-fade-up delay-3 mt-10 flex flex-wrap gap-4">
-            <ButtonLink href="/services">Explore services</ButtonLink>
-            <ButtonLink href="/products" variant="outline" className="border-[#f3eee6]/25 text-[#f3eee6] hover:border-[#d4af77] hover:text-[#d4af77]">
-              Studio products
+            <ButtonLink href="/products">Products by RimansTech</ButtonLink>
+            <ButtonLink
+              href="/contact"
+              variant="outline"
+              className="border-[#f3eee6]/25 text-[#f3eee6] hover:border-[#d4af77] hover:text-[#d4af77]"
+            >
+              Start a project
             </ButtonLink>
           </div>
         </div>
       </section>
 
       <div className="overflow-hidden border-y border-line bg-bg-elev py-4">
-        <div className="marquee-track flex w-max gap-10 whitespace-nowrap px-6 text-[11px] tracking-[0.28em] uppercase text-muted">
+        <div className="marquee-track flex w-max gap-10 whitespace-nowrap px-6 text-[11px] tracking-[0.22em] uppercase text-muted">
           {[...marquee, ...marquee].map((item, i) => (
             <span key={`${item}-${i}`} className="flex items-center gap-10">
               {item}
@@ -60,93 +75,169 @@ export default function HomePage() {
         </div>
       </div>
 
+      <section className="border-b border-line bg-bg-elev">
+        <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <p className="text-[11px] tracking-[0.28em] uppercase text-gold">
+                Products by RimansTech
+              </p>
+              <h2 className="font-serif mt-3 max-w-2xl text-4xl leading-tight sm:text-5xl">
+                What we ship under our name.
+              </h2>
+              <p className="mt-4 max-w-xl text-sm leading-7 text-muted">
+                AlzDetect is a live MRI research platform. Pointly is a live
+                browser guide. Young AI Explorers, VoiceDress, and AI Quest sit
+                with them on the product shelf.
+              </p>
+            </div>
+            <ButtonLink href="/products" variant="outline">
+              All products
+            </ButtonLink>
+          </div>
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
+            {homeProducts.map((product) => (
+              <ProductCard key={product.slug} product={product} large />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <p className="text-[11px] tracking-[0.28em] uppercase text-gold">
+                Selected work
+              </p>
+              <h2 className="font-serif mt-3 max-w-2xl text-4xl leading-tight sm:text-5xl">
+                Systems engineered for others.
+              </h2>
+              <p className="mt-4 max-w-xl text-sm leading-7 text-muted">
+                Client work lives here, written as what we built — not as a logo
+                wall, and not as RimansTech products.
+              </p>
+            </div>
+            <ButtonLink href="/work" variant="outline">
+              All selected work
+            </ButtonLink>
+          </div>
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
+            {selectedWork.map((item) => (
+              <article
+                key={item.slug}
+                className="overflow-hidden rounded-sm border border-line bg-bg"
+              >
+                <div className="relative aspect-[16/10]">
+                  <Image
+                    src={item.image}
+                    alt={item.imageAlt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="p-7">
+                  <p className="text-[10px] tracking-[0.22em] uppercase text-gold">
+                    {item.kicker}
+                  </p>
+                  <h3 className="font-serif mt-3 text-2xl">{item.title}</h3>
+                  <p className="mt-3 text-sm leading-7 text-muted">
+                    {item.summary}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <p className="text-[11px] tracking-[0.28em] uppercase text-gold">
-              Services
+              Research & innovation
             </p>
             <h2 className="font-serif mt-3 max-w-2xl text-4xl leading-tight sm:text-5xl">
-              Six ways to work with the house.
+              From experiment to a system you can inspect.
             </h2>
+            <p className="mt-4 max-w-xl text-sm leading-7 text-muted">
+              Applied AI, explainable models, and education products that began
+              as research questions.
+            </p>
           </div>
-          <ButtonLink href="/services" variant="outline">
-            All services
+          <ButtonLink href="/research" variant="outline">
+            Research
           </ButtonLink>
         </div>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((service) => (
-            <ServiceCard key={service.slug} service={service} />
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {researchItems.map((item) => (
+            <Link
+              key={item.slug}
+              href={item.href ?? "/research"}
+              className="group overflow-hidden rounded-sm border border-line bg-bg-elev transition-colors hover:border-gold"
+            >
+              <div
+                className={`relative aspect-[16/10] ${
+                  item.shot === "object" ? "bg-bg" : ""
+                }`}
+              >
+                <Image
+                  src={item.image}
+                  alt={item.imageAlt}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className={
+                    item.shot === "object"
+                      ? "object-contain p-4"
+                      : "object-cover"
+                  }
+                />
+              </div>
+              <div className="p-7">
+                <p className="text-[10px] tracking-[0.22em] uppercase text-gold">
+                  {item.kicker}
+                </p>
+                <h3 className="font-serif mt-3 text-2xl">{item.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-muted">{item.summary}</p>
+              </div>
+            </Link>
           ))}
         </div>
       </section>
 
       <section className="border-y border-line bg-bg-elev">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 sm:px-8 lg:grid-cols-2">
-          <div className="relative aspect-[16/10] overflow-hidden rounded-sm">
-            <Image
-              src="/images/process-atelier.png"
-              alt="Three stages of making — sketch, brass model, and a gold holographic lattice"
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
-            />
+        <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+          <p className="text-[11px] tracking-[0.28em] uppercase text-gold">
+            Why RimansTech
+          </p>
+          <h2 className="font-serif mt-3 max-w-3xl text-4xl leading-tight sm:text-5xl">
+            Three commitments.
+          </h2>
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {principles.map((item) => (
+              <div key={item.title} className="border border-line bg-bg p-8">
+                <h3 className="font-serif text-2xl">{item.title}</h3>
+                <p className="mt-4 text-sm leading-7 text-muted">{item.text}</p>
+              </div>
+            ))}
           </div>
-          <div>
-            <p className="text-[11px] tracking-[0.28em] uppercase text-gold">
-              Method
-            </p>
-            <h2 className="font-serif mt-3 text-4xl leading-tight sm:text-5xl">
-              Listen. Compose. Make.
-            </h2>
-            <p className="mt-5 text-sm leading-7 text-muted">
-              We are not a factory of tickets. We are a studio that will still
-              be in the room when the prototype becomes a product, and the
-              product becomes a practice.
-            </p>
-            <ol className="mt-10 space-y-8">
-              {processSteps.map((step) => (
-                <li key={step.n} className="flex gap-5">
-                  <span className="font-serif text-2xl text-gold">{step.n}</span>
-                  <div>
-                    <h3 className="text-sm tracking-[0.16em] uppercase">
-                      {step.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-7 text-muted">
-                      {step.text}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {companyPillars.map((pillar) => (
+              <Link
+                key={pillar.id}
+                href={pillar.href}
+                className="group rounded-sm border border-line bg-bg p-8 transition-colors hover:border-gold"
+              >
+                <p className="font-serif text-2xl text-gold">{pillar.n}</p>
+                <h3 className="font-serif mt-4 text-2xl">{pillar.title}</h3>
+                <p className="mt-4 text-sm leading-7 text-muted">{pillar.text}</p>
+                <p className="mt-6 text-[11px] tracking-[0.14em] uppercase text-fg/60 group-hover:text-gold">
+                  {pillar.includes}
+                </p>
+              </Link>
+            ))}
           </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div>
-            <p className="text-[11px] tracking-[0.28em] uppercase text-gold">
-              Studio
-            </p>
-            <h2 className="font-serif mt-3 max-w-2xl text-4xl leading-tight sm:text-5xl">
-              We build our own products, too.
-            </h2>
-            <p className="mt-4 max-w-xl text-sm leading-7 text-muted">
-              A company that only sells services is asking you to trust a
-              pitch. We also ship objects and worlds: a card game, a book on
-              Amazon, and platforms where children learn AI through story.
-            </p>
-          </div>
-          <ButtonLink href="/products" variant="outline">
-            All products
-          </ButtonLink>
-        </div>
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          <ProductCard product={products[0]} featured />
-          {products.slice(1).map((product) => (
-            <ProductCard key={product.slug} product={product} />
-          ))}
         </div>
       </section>
 
@@ -161,20 +252,19 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-black/70" />
         <div className="relative mx-auto max-w-7xl px-5 py-28 sm:px-8">
           <p className="text-[11px] tracking-[0.28em] uppercase text-[#d4af77]">
-            The house
+            The company
           </p>
           <h2 className="font-serif mt-4 max-w-3xl text-4xl leading-tight text-[#f3eee6] sm:text-6xl">
-            An industries company in the original sense: we make things.
+            A product-led AI company. Research, then products, then selected
+            engineering.
           </h2>
           <p className="mt-6 max-w-2xl text-base leading-8 text-[#f3eee6]/75">
-            Founded by {site.founder}, RimansTech Industries sits at the
-            meeting of applied AI, product craft, and education. Healthcare
-            vision. Intelligent operations. A book a child can hold. A game a
-            family can play.
+            Founded by {site.founder}. Applied AI. Healthcare innovation. AI
+            education. Fashion technology. Product development.
           </p>
           <div className="mt-10">
             <ButtonLink href="/about">
-              About the atelier <ArrowDownRight className="h-4 w-4" />
+              About RimansTech <ArrowDownRight className="h-4 w-4" />
             </ButtonLink>
           </div>
         </div>
@@ -183,17 +273,17 @@ export default function HomePage() {
       <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
         <div className="rounded-sm border border-line bg-bg-elev px-6 py-14 text-center sm:px-16">
           <p className="text-[11px] tracking-[0.28em] uppercase text-gold">
-            Begin
+            Start a project
           </p>
           <h2 className="font-serif mt-4 text-4xl sm:text-5xl">
-            Bring us a problem worth making.
+            A brief, if you have one.
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-muted">
-            Services for organisations. Products for families, classrooms, and
-            anyone who wants intelligence they can hold. Write to the atelier.
+            Selected product engineering for founders and organisations. Write
+            with the brief as it stands.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <ButtonLink href="/contact">Start a brief</ButtonLink>
+            <ButtonLink href="/contact">Start a project</ButtonLink>
             <ButtonLink href={`mailto:${site.email}`} variant="outline" external>
               {site.email}
             </ButtonLink>
