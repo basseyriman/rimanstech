@@ -18,12 +18,15 @@ export const site = {
   pointly: "https://www.gopointly.com/",
   linkedin: "https://www.linkedin.com/in/basseyriman",
   github: "https://github.com/basseyriman",
+  aiQuestLondonTickets:
+    "https://www.eventbrite.com/e/ai-quest-london-board-game-playtesting-rooftop-networking-tickets-2003906013831",
 };
 
 export const nav = [
   { href: "/products", label: "Products" },
   { href: "/research", label: "Research" },
   { href: "/work", label: "Work" },
+  { href: "/events", label: "Events" },
   { href: "/about", label: "About" },
 ] as const;
 
@@ -229,9 +232,9 @@ export const caseStudies: CaseStudy[] = [
     kicker: "Research · applied AI",
     summary:
       "A RimansTech research platform: MRI analysis with Vision Transformers, from data and training through explainability, API and frontend. Live at alzdetect.live. Not a diagnostic product.",
-    image: "/images/alzdetect-device-well.png",
+    image: "/images/alzdetect-still.jpg",
     imageAlt:
-      "AlzDetect on a tablet — MRI slice beside a neural attention map",
+      "AlzDetect on a tablet on a walnut desk — MRI slice beside a neural attention map",
     href: "/research/alzdetect",
     caution:
       "Research and decision-support exploration only. Not a certified medical device. Does not replace clinicians.",
@@ -303,9 +306,23 @@ export type Product = {
   highlights: string[];
   body: string[];
   pageHref?: string;
+  /** Photograph cards open this URL (live product). House pages stay on pageHref. */
+  cardHref?: string;
   heroDark?: boolean;
   heroImageClass?: string;
 };
+
+export function productPageHref(product: Product) {
+  return product.pageHref ?? `/products/${product.slug}`;
+}
+
+export function productCardHref(product: Product) {
+  return product.cardHref ?? productPageHref(product);
+}
+
+export function isExternalHref(href: string) {
+  return /^https?:\/\//.test(href);
+}
 
 export const products: Product[] = [
   {
@@ -317,10 +334,10 @@ export const products: Product[] = [
     summary:
       "A live research platform for brain MRI analysis: Vision Transformers, four-stage classification, and attention maps you can inspect. Not a diagnostic product.",
     lede: "Upload an MRI. The model returns a cognitive stage, a confidence score, and a map of what it attended to.",
-    image: "/images/alzdetect-device-well.png",
+    image: "/images/alzdetect-still.jpg",
     imageAlt:
-      "AlzDetect on a tablet — MRI slice beside a neural attention map",
-    shot: "object",
+      "AlzDetect on a tablet on a walnut desk — MRI slice beside a neural attention map",
+    shot: "scene",
     liveUrl: site.alzdetect,
     ctaLabel: "Open AlzDetect",
     ctaHref: site.alzdetect,
@@ -347,16 +364,11 @@ export const products: Product[] = [
     summary:
       "Say what you want to do on a real website. Pointly finds the next control and points — you still click. A Chrome and Edge extension for Windows, Mac, and Linux.",
     lede: "Shows you where to click. You stay in control.",
-    image: "/images/pointly-well-device.png",
+    image: "/images/pointly-still.jpg",
     imageAlt:
-      "Pointly — full browser demo with change my password walkthrough",
-    shot: "object",
-    cardImage: "/images/pointly-well.png",
-    cardImageAlt:
-      "Pointly browser guide — full password walkthrough with pointing finger",
-    cardShot: "object",
-    heroDark: true,
-    heroImageClass: "object-contain object-center translate-y-6 lg:translate-y-10",
+      "Pointly on a laptop in a dark study — pointing at Save on a live page",
+    shot: "scene",
+    cardHref: site.pointly,
     liveUrl: site.pointly,
     ctaLabel: "Open Pointly",
     ctaHref: site.pointly,
@@ -381,10 +393,11 @@ export const products: Product[] = [
     summary:
       "A live AI styling product: say the occasion, and VoiceDress pulls an outfit from the wardrobe, matches it to the weather, and shows it on your photo.",
     lede: "Dress without deciding. Speak the occasion. See the look on you.",
-    image: "/images/voicedress-hero.jpg",
+    image: "/images/voicedress-still.jpg",
     imageAlt:
-      "VoiceDress — a live AI stylist: speak the occasion, see the look on you",
+      "VoiceDress — dressed for the evening, in walnut and gold light",
     shot: "scene",
+    cardHref: site.voicedress,
     liveUrl: site.voicedress,
     ctaLabel: "Open VoiceDress",
     ctaHref: site.voicedress,
@@ -410,10 +423,10 @@ export const products: Product[] = [
     summary:
       "One product in two editions: a kid’s guide to the future on Amazon, and a live learning platform at youngaiexplorers.net.",
     lede: "A book a child can hold, then six paths on screen — quizzes, badges, and a companion called Vision Vee.",
-    image: "/images/young-ai-explorers-book-well.png",
+    image: "/images/young-ai-explorers-still.jpg",
     imageAlt:
-      "Young AI Explorers hardcover — a kid’s guide to the future, written and designed by Bassey Riman",
-    shot: "object",
+      "Young AI Explorers hardcover on walnut — a kid’s guide to the future, written and designed by Bassey Riman",
+    shot: "scene",
     liveUrl: site.youngAiExplorers,
     amazonUrl: site.amazonBook,
     ctaLabel: "Open the platform",
@@ -453,10 +466,10 @@ export const products: Product[] = [
     summary:
       "A card game with two real editions: a 240-card Engineer Edition, ready and available, and a digital version live at aiquestgame.com.",
     lede: "Build. Train. Deploy. Shuffle the deck at the table, or play the digital edition on a computer.",
-    image: "/images/ai_quest_box_3d.png",
+    image: "/images/product-ai-quest.png",
     imageAlt:
-      "AI Quest Engineer Edition box — hexagonal shield mark, 240 cards, Build. Train. Deploy.",
-    shot: "object",
+      "AI Quest Engineer Edition — gold-lined cards and box on walnut",
+    shot: "scene",
     liveUrl: site.aiQuest,
     pageHref: "/ai-quest",
     ctaLabel: "Play the digital edition",
@@ -510,9 +523,9 @@ export const researchItems: ResearchItem[] = [
     kicker: "Healthcare AI · computer vision",
     summary:
       "A live RimansTech research platform: MRI analysis with Vision Transformers, taken from data and training through explainability and an interface people can inspect.",
-    image: "/images/alzdetect-device-well.png",
+    image: "/images/alzdetect-still.jpg",
     imageAlt:
-      "AlzDetect on a tablet — MRI slice beside a neural attention map",
+      "AlzDetect on a tablet on a walnut desk — MRI slice beside a neural attention map",
     shot: "object",
     href: "/research/alzdetect",
     liveUrl: site.alzdetect,
@@ -549,9 +562,10 @@ export const researchItems: ResearchItem[] = [
     kicker: "Applied research · learning",
     summary:
       "How children meet intelligence: Young AI Explorers as a published book and a live platform, and AI Quest as a game in physical and digital editions.",
-    image: "/images/vision-vee.png",
-    imageAlt: "Vision Vee — companion on the Young AI Explorers learning platform",
-    shot: "object",
+    image: "/images/ai-education-still.jpg",
+    imageAlt:
+      "Young AI Explorers book, Vision Vee, and AI Quest cards on walnut",
+    shot: "scene",
     href: "/products",
     themes: [
       "Learning products",
@@ -604,6 +618,7 @@ export const alzdetect = {
 export const aiQuestLanding = {
   logo: "/images/ai_quest_logo_clean.png",
   box: "/images/ai_quest_box_3d.png",
+  table: "/images/product-ai-quest.png",
   video: "/images/1786328628472_original-3dbdb0ae-0660-432b-a593-af29417fa51a.mp4",
   videoFallback: "/videos/ai-quest-production.mp4",
   playUrl: site.aiQuest,
@@ -625,6 +640,94 @@ export const aiQuestLanding = {
     "Shared pipeline, scored in Innovation Points",
   ],
 };
+
+export type StudioEvent = {
+  slug: string;
+  title: string;
+  listingTitle: string;
+  kicker: string;
+  dateLabel: string;
+  timeLabel: string;
+  summary: string;
+  lede: string;
+  image: string;
+  imageAlt: string;
+  ticketUrl: string;
+  ticketLabel: string;
+  start: string;
+  end: string;
+  doorsLabel?: string;
+  venueName: string;
+  venueBuilding: string;
+  street: string;
+  city: string;
+  postcode: string;
+  country: string;
+  ageLabel: string;
+  admissionLabel: string;
+  productHref: string;
+  agenda: { time: string; title: string; text: string }[];
+  body: string[];
+  notes: string[];
+};
+
+export const events: StudioEvent[] = [
+  {
+    slug: "ai-quest-london",
+    title: "AI Quest London",
+    listingTitle:
+      "AI QUEST: London Board Game Playtesting & Rooftop Networking",
+    kicker: "Playtesting · rooftop networking",
+    dateLabel: "Friday 13 November 2026",
+    timeLabel: "5:30–9:30pm",
+    summary:
+      "Play the Engineer Edition in person at cloudM, Tower of London. Free — register on Eventbrite.",
+    lede: "A table in London. The card game, played in person. Then the rooftop.",
+    image: "/images/product-ai-quest.png",
+    imageAlt:
+      "AI Quest Engineer Edition — gold-lined cards and box on walnut",
+    ticketUrl: site.aiQuestLondonTickets,
+    ticketLabel: "Reserve a place",
+    start: "2026-11-13T17:30:00+00:00",
+    end: "2026-11-13T21:30:00+00:00",
+    doorsLabel: "Doors 5:15pm",
+    venueName: "cloudM Rooftop Bar",
+    venueBuilding: "citizenM Tower of London",
+    street: "40 Trinity Square",
+    city: "London",
+    postcode: "EC3N 4DJ",
+    country: "GB",
+    ageLabel: "18+",
+    admissionLabel: "Free — register on Eventbrite",
+    productHref: "/ai-quest",
+    agenda: [
+      {
+        time: "5:30–6:15pm",
+        title: "Arrival and rooftop welcome",
+        text: "Check in. Complimentary food and drinks. Meet other players and the AI Quest team.",
+      },
+      {
+        time: "6:15–6:30pm",
+        title: "Introduction and rules",
+        text: "How the game works: build, train, and deploy a system with cards. A short demonstration before play.",
+      },
+      {
+        time: "6:30–8:30pm",
+        title: "Playtesting",
+        text: "Play AI Quest. Try strategies. Tell us what to change. The evening runs to 9:30pm.",
+      },
+    ],
+    body: [
+      "AI Quest is RimansTech’s card game of intelligence. On 13 November we put the Engineer Edition on a table at cloudM, above the Tower of London, and play.",
+      "No coding. We teach the rules, then you build, train, and deploy a system with cards — and tell us what the deck should become. Complimentary food and drinks are included; further refreshments can be bought at the bar.",
+    ],
+    notes: [
+      "In person. 18+.",
+      "Admission is free. Register in advance — spaces are limited.",
+      "Tickets and check-in are on Eventbrite.",
+    ],
+  },
+];
 
 export const processSteps = [
   {
@@ -654,4 +757,20 @@ export function getProduct(slug: string) {
 
 export function getResearch(slug: string) {
   return researchItems.find((item) => item.slug === slug);
+}
+
+export function getEvent(slug: string) {
+  return events.find((item) => item.slug === slug);
+}
+
+export function eventPageHref(event: StudioEvent) {
+  return `/events/${event.slug}`;
+}
+
+export function isEventUpcoming(event: StudioEvent, now = new Date()) {
+  return new Date(event.end).getTime() >= now.getTime();
+}
+
+export function upcomingEvents(now = new Date()) {
+  return events.filter((event) => isEventUpcoming(event, now));
 }

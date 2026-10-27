@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { products, services, site } from "@/lib/site";
 
@@ -14,6 +14,7 @@ const intents = [
   })),
   { value: "ai-quest-digital", label: "AI Quest — digital edition on computer" },
   { value: "ai-quest-physical", label: "AI Quest — physical Engineer Edition" },
+  { value: "ai-quest-london", label: "AI Quest London — 13 November playtest" },
   { value: "young-ai-explorers-book", label: "Young AI Explorers — classroom copies of the book" },
   { value: "young-ai-explorer-schools", label: "Young AI Explorers platform for schools" },
   { value: "partnership", label: "Partnership or press" },
@@ -21,11 +22,16 @@ const intents = [
 
 export function ContactForm() {
   const searchParams = useSearchParams();
-  const preset = searchParams.get("intent") ?? "general";
+  const [intent, setIntent] = useState("general");
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">(
     "idle",
   );
   const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    const fromUrl = searchParams.get("intent");
+    if (fromUrl) setIntent(fromUrl);
+  }, [searchParams]);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -105,7 +111,12 @@ export function ContactForm() {
       </label>
       <label className="block text-[11px] tracking-[0.18em] uppercase text-muted">
         I am writing about
-        <select name="intent" defaultValue={preset} className={`${field} mt-2`}>
+        <select
+          name="intent"
+          value={intent}
+          onChange={(e) => setIntent(e.target.value)}
+          className={`${field} mt-2`}
+        >
           {intents.map((i) => (
             <option key={i.value} value={i.value}>
               {i.label}

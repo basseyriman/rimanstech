@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ButtonLink } from "@/components/button-link";
-import { getProduct, products } from "@/lib/site";
+import { getProduct, productPageHref, products } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -30,7 +30,7 @@ export default async function ProductPage({ params }: Props) {
   const isObject = product.shot === "object";
 
   const actions = (
-    <div className="mt-8 flex flex-wrap gap-4">
+    <div className={`${isObject ? "mt-10" : "mt-8"} flex flex-wrap gap-4`}>
       <ButtonLink
         href={product.ctaHref}
         external={product.ctaHref.startsWith("http")}
@@ -57,50 +57,36 @@ export default async function ProductPage({ params }: Props) {
   return (
     <>
       {isObject ? (
-        <section
-          className="border-b border-line bg-bg"
-        >
-          <div
-            className={`mx-auto grid max-w-7xl gap-10 px-5 pb-16 pt-32 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:pb-24 ${
-              product.heroDark ? "items-start" : "items-center"
-            }`}
-          >
-            <div>
-              <p
-                className={`text-[11px] tracking-[0.28em] uppercase ${product.heroDark ? "text-gold" : "text-gold"}`}
-              >
-                {product.kicker}
-              </p>
-              <h1
-                className={`font-serif mt-4 text-5xl leading-tight sm:text-7xl ${product.heroDark ? "text-[#f3eee6]" : ""}`}
-              >
-                {product.title}
-              </h1>
-              <p
-                className={`mt-4 text-[11px] tracking-[0.2em] uppercase ${product.heroDark ? "text-[#f3eee6]/70" : "text-muted"}`}
-              >
-                {product.statusLabel}
-                {product.ages ? ` · ${product.ages}` : ""}
-              </p>
-              <p
-                className={`mt-5 max-w-xl text-lg leading-8 ${product.heroDark ? "text-[#f3eee6]/75" : "text-muted"}`}
-              >
-                {product.lede}
-              </p>
-              {actions}
-            </div>
-            <div className="relative mx-auto aspect-square w-full max-w-xl overflow-hidden bg-bg lg:pt-10">
+        <>
+          <section className="border-b border-line bg-bg-elev pt-20">
+            <div className="relative aspect-[16/10] min-h-[320px] w-full overflow-hidden bg-bg-elev md:min-h-[560px]">
               <Image
                 src={product.image}
                 alt={product.imageAlt}
                 fill
                 priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className={product.heroImageClass ?? "object-contain"}
+                sizes="100vw"
+                className="object-cover object-center"
               />
             </div>
-          </div>
-        </section>
+          </section>
+          <section className="mx-auto max-w-7xl px-5 pt-14 pb-4 sm:px-8">
+            <p className="text-[11px] tracking-[0.28em] uppercase text-gold">
+              {product.kicker}
+            </p>
+            <h1 className="font-serif mt-4 max-w-4xl text-5xl leading-tight sm:text-7xl">
+              {product.title}
+            </h1>
+            <p className="mt-4 text-[11px] tracking-[0.2em] uppercase text-muted">
+              {product.statusLabel}
+              {product.ages ? ` · ${product.ages}` : ""}
+            </p>
+            <p className="mt-5 max-w-2xl text-lg leading-8 text-muted">
+              {product.lede}
+            </p>
+            {actions}
+          </section>
+        </>
       ) : (
         <section className="relative min-h-[72vh] overflow-hidden">
           <Image
@@ -178,7 +164,7 @@ export default async function ProductPage({ params }: Props) {
             {others.map((p) => (
               <ButtonLink
                 key={p.slug}
-                href={p.pageHref ?? `/products/${p.slug}`}
+                href={productPageHref(p)}
                 variant="outline"
                 className="justify-start rounded-sm px-5 py-4 tracking-[0.08em] normal-case"
               >

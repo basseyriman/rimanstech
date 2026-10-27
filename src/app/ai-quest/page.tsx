@@ -1,56 +1,62 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ButtonLink } from "@/components/button-link";
-import { aiQuestLanding, site } from "@/lib/site";
+import {
+  aiQuestLanding,
+  eventPageHref,
+  getEvent,
+  isEventUpcoming,
+  site,
+} from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "AI Quest",
   description:
     "AI Quest — Build. Train. Deploy. A RimansTech card game in two editions: a 240-card Engineer Edition, ready and available, and a digital game live at aiquestgame.com.",
-  openGraph: { images: [aiQuestLanding.box] },
+  openGraph: { images: [aiQuestLanding.table] },
 };
 
 export default function AiQuestPage() {
+  const london = getEvent("ai-quest-london");
+  const showLondon = london ? isEventUpcoming(london) : false;
+
   return (
     <>
-      <section className="bg-black">
-        <div className="mx-auto grid min-h-[100svh] max-w-7xl items-center gap-10 px-5 pb-16 pt-32 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:pb-24">
-          <div>
-            <p className="text-[11px] tracking-[0.32em] uppercase text-[#d4af77]">
-              RimansTech · Engineer Edition
-            </p>
-            <h1 className="font-serif mt-5 text-5xl leading-[0.95] text-[#f3eee6] sm:text-7xl">
-              AI Quest
-            </h1>
-            <p className="mt-4 text-[12px] tracking-[0.28em] uppercase text-[#f3eee6]/70">
-              Build. Train. Deploy.
-            </p>
-            <p className="mt-6 max-w-xl text-base leading-8 text-[#f3eee6]/75 sm:text-lg">
-              A card game of intelligence. {aiQuestLanding.cards} physical cards,
-              ready and available. A digital edition you can play now.
-            </p>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <ButtonLink href={aiQuestLanding.playUrl} external>
-                Play the digital edition
-              </ButtonLink>
-              <ButtonLink
-                href="/contact?intent=ai-quest"
-                variant="outline"
-                className="border-[#f3eee6]/25 text-[#f3eee6] hover:border-[#d4af77] hover:text-[#d4af77]"
-              >
-                Enquire about the physical edition
-              </ButtonLink>
-            </div>
-          </div>
-          <div className="relative mx-auto aspect-square w-full max-w-lg">
-            <Image
-              src={aiQuestLanding.box}
-              alt="AI Quest Engineer Edition box — 240 cards, Build. Train. Deploy."
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-contain"
-            />
+      <section className="relative min-h-[100svh] overflow-hidden">
+        <Image
+          src={aiQuestLanding.table}
+          alt="AI Quest Engineer Edition — gold-lined cards and box on walnut"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/25" />
+        <div className="relative mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-end px-5 pb-16 pt-32 sm:px-8 sm:pb-24">
+          <p className="text-[11px] tracking-[0.32em] uppercase text-[#d4af77]">
+            RimansTech · Engineer Edition
+          </p>
+          <h1 className="font-serif mt-5 max-w-4xl text-5xl leading-[0.95] text-[#f3eee6] sm:text-7xl">
+            AI Quest
+          </h1>
+          <p className="mt-4 text-[12px] tracking-[0.28em] uppercase text-[#f3eee6]/70">
+            Build. Train. Deploy.
+          </p>
+          <p className="mt-6 max-w-xl text-base leading-8 text-[#f3eee6]/75 sm:text-lg">
+            A card game of intelligence. {aiQuestLanding.cards} physical cards,
+            ready and available. A digital edition you can play now.
+          </p>
+          <div className="mt-10 flex flex-wrap gap-4">
+            <ButtonLink href={aiQuestLanding.playUrl} external>
+              Play the digital edition
+            </ButtonLink>
+            <ButtonLink
+              href="/contact?intent=ai-quest"
+              variant="outline"
+              className="border-[#f3eee6]/25 text-[#f3eee6] hover:border-[#d4af77] hover:text-[#d4af77]"
+            >
+              Enquire about the physical edition
+            </ButtonLink>
           </div>
         </div>
       </section>
@@ -149,6 +155,43 @@ export default function AiQuestPage() {
           </video>
         </div>
       </section>
+
+      {showLondon && london ? (
+        <section className="border-t border-line">
+          <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-20 sm:px-8 lg:grid-cols-12">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-sm border border-line lg:col-span-6">
+              <Image
+                src={london.image}
+                alt={london.imageAlt}
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="lg:col-span-6">
+              <p className="text-[11px] tracking-[0.28em] uppercase text-gold">
+                Events · London
+              </p>
+              <h2 className="font-serif mt-3 text-4xl sm:text-5xl">
+                Play this deck in the city.
+              </h2>
+              <p className="mt-5 text-sm leading-7 text-muted">
+                {london.dateLabel}, {london.timeLabel}, {london.venueName}.{" "}
+                {london.admissionLabel}.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <ButtonLink href={london.ticketUrl} external>
+                  {london.ticketLabel}
+                  <span className="sr-only"> Opens in a new tab</span>
+                </ButtonLink>
+                <ButtonLink href={eventPageHref(london)} variant="outline">
+                  Event details
+                </ButtonLink>
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <section className="border-t border-line bg-bg-elev">
         <div className="mx-auto max-w-7xl px-5 py-20 text-center sm:px-8">

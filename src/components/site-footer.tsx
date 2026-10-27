@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CookiePreferencesButton } from "@/components/cookie-consent";
 import { Logo } from "@/components/logo";
-import { companyPillars, products, site } from "@/lib/site";
+import { companyPillars, productPageHref, products, site } from "@/lib/site";
 
 export function SiteFooter() {
   return (
@@ -51,7 +51,7 @@ export function SiteFooter() {
             {products.map((p) => (
               <li key={p.slug}>
                 <Link
-                  href={p.pageHref ?? `/products/${p.slug}`}
+                  href={productPageHref(p)}
                   className="text-sm text-fg/80 transition-colors hover:text-gold"
                 >
                   {p.title}
@@ -73,6 +73,11 @@ export function SiteFooter() {
             <li>
               <Link href="/services" className="hover:text-gold">
                 Product engineering
+              </Link>
+            </li>
+            <li>
+              <Link href="/events" className="hover:text-gold">
+                Events
               </Link>
             </li>
             <li>

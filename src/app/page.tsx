@@ -6,10 +6,12 @@ import { ProductCard } from "@/components/cards";
 import {
   caseStudies,
   companyPillars,
+  eventPageHref,
   principles,
   products,
   researchItems,
   site,
+  upcomingEvents,
 } from "@/lib/site";
 
 const marquee = [
@@ -26,6 +28,7 @@ const homeProducts = products.filter(
   (product) =>
     product.slug === "alzdetect" || product.slug === "pointly",
 );
+const nextEvent = upcomingEvents()[0];
 
 export default function HomePage() {
   return (
@@ -103,6 +106,44 @@ export default function HomePage() {
         </div>
       </section>
 
+      {nextEvent ? (
+        <section className="relative min-h-[70vh] overflow-hidden">
+          <Image
+            src={nextEvent.image}
+            alt={nextEvent.imageAlt}
+            fill
+            sizes="100vw"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-black/25" />
+          <div className="relative mx-auto flex min-h-[70vh] max-w-7xl flex-col justify-end px-5 py-24 sm:px-8">
+            <p className="text-[11px] tracking-[0.28em] uppercase text-[#d4af77]">
+              Events · London
+            </p>
+            <h2 className="font-serif mt-4 max-w-3xl text-4xl leading-tight text-[#f3eee6] sm:text-6xl">
+              {nextEvent.title}
+            </h2>
+            <p className="mt-5 max-w-xl text-base leading-8 text-[#f3eee6]/75">
+              {nextEvent.lede} {nextEvent.dateLabel}, {nextEvent.timeLabel},{" "}
+              {nextEvent.venueName}.
+            </p>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <ButtonLink href={nextEvent.ticketUrl} external>
+                {nextEvent.ticketLabel}
+                <span className="sr-only"> Opens in a new tab</span>
+              </ButtonLink>
+              <ButtonLink
+                href={eventPageHref(nextEvent)}
+                variant="outline"
+                className="border-[#f3eee6]/25 text-[#f3eee6] hover:border-[#d4af77] hover:text-[#d4af77]"
+              >
+                Event details
+              </ButtonLink>
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       <section>
         <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -177,21 +218,13 @@ export default function HomePage() {
               href={item.href ?? "/research"}
               className="group overflow-hidden rounded-sm border border-line bg-bg-elev transition-colors hover:border-gold"
             >
-              <div
-                className={`relative aspect-[16/10] ${
-                  item.shot === "object" ? "bg-bg" : ""
-                }`}
-              >
+              <div className="relative aspect-[16/10] overflow-hidden bg-bg-elev">
                 <Image
                   src={item.image}
                   alt={item.imageAlt}
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
-                  className={
-                    item.shot === "object"
-                      ? "object-contain p-4"
-                      : "object-cover"
-                  }
+                  className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 />
               </div>
               <div className="p-7">

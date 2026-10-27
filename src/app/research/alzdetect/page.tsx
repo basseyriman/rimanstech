@@ -12,38 +12,36 @@ export const metadata: Metadata = {
 export default function AlzDetectPage() {
   return (
     <>
-      <section className="border-b border-line bg-bg">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 pt-32 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:pb-24">
-          <div>
-            <p className="text-[11px] tracking-[0.28em] uppercase text-gold">
-              Research · RimansTech Labs
-            </p>
-            <h1 className="font-serif mt-4 text-5xl leading-tight sm:text-7xl">
-              AlzDetect
-            </h1>
-            <p className="mt-5 max-w-xl text-lg leading-8 text-muted">
-              A live research platform for Alzheimer’s-related MRI analysis:
-              Vision Transformers, explainable attention maps, and a system you
-              can inspect.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <ButtonLink href={alzdetect.liveUrl} external>
-                Open alzdetect.live
-              </ButtonLink>
-              <ButtonLink href="/products/alzdetect" variant="outline">
-                Product page
-              </ButtonLink>
-            </div>
-          </div>
-          <div className="relative mx-auto aspect-square w-full max-w-xl overflow-hidden bg-bg">
-            <Image
-              src="/images/alzdetect-device-well.png"
-              alt="AlzDetect on a tablet — MRI slice beside a neural attention map"
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-contain"
-            />
+      <section className="border-b border-line bg-bg-elev pt-20">
+        <div className="relative aspect-[16/10] min-h-[320px] w-full overflow-hidden bg-bg-elev md:min-h-[560px]">
+          <Image
+            src="/images/alzdetect-still.jpg"
+            alt="AlzDetect on a tablet — MRI slice beside a neural attention map"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+        </div>
+        <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
+          <p className="text-[11px] tracking-[0.28em] uppercase text-gold">
+            Research · RimansTech Labs
+          </p>
+          <h1 className="font-serif mt-4 text-5xl leading-tight sm:text-7xl">
+            AlzDetect
+          </h1>
+          <p className="mt-5 max-w-xl text-lg leading-8 text-muted">
+            A live research platform for Alzheimer’s-related MRI analysis:
+            Vision Transformers, explainable attention maps, and a system you
+            can inspect.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-4">
+            <ButtonLink href={alzdetect.liveUrl} external>
+              Open alzdetect.live
+            </ButtonLink>
+            <ButtonLink href="/products/alzdetect" variant="outline">
+              Product page
+            </ButtonLink>
           </div>
         </div>
       </section>

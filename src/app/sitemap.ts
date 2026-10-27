@@ -1,5 +1,12 @@
 import type { MetadataRoute } from "next";
-import { products, services, site } from "@/lib/site";
+import {
+  eventPageHref,
+  events,
+  productPageHref,
+  products,
+  services,
+  site,
+} from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -10,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/research",
     "/research/alzdetect",
     "/work",
+    "/events",
     "/services",
     "/about",
     "/contact",
@@ -27,7 +35,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
     })),
     ...products.map((p) => ({
-      url: `${site.url}${p.pageHref ?? `/products/${p.slug}`}`,
+      url: `${site.url}${productPageHref(p)}`,
+      lastModified: now,
+    })),
+    ...events.map((event) => ({
+      url: `${site.url}${eventPageHref(event)}`,
       lastModified: now,
     })),
   ];

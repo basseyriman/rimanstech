@@ -15,7 +15,7 @@ export async function sendBriefEmail(input: {
   const to = process.env.CONTACT_EMAIL || site.email;
   const resend = new Resend(key);
 
-  await resend.emails.send({
+  const { data, error } = await resend.emails.send({
     from,
     to,
     replyTo: input.email,
@@ -29,4 +29,11 @@ export async function sendBriefEmail(input: {
       input.message,
     ].join("\n"),
   });
+
+  if (error) {
+    console.error("Resend rejected the brief:", error);
+    throw new Error(error.message);
+  }
+
+  console.info("Resend accepted the brief:", data?.id, "to", to);
 }

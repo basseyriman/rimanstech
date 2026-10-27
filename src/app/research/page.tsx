@@ -25,19 +25,13 @@ export default function ResearchPage() {
           {researchItems.map((item) => {
             const inner = (
               <>
-                <div
-                  className={`relative aspect-[16/9] overflow-hidden md:aspect-auto md:min-h-[280px] ${
-                    item.shot === "object" ? "bg-bg" : ""
-                  }`}
-                >
+                <div className="relative aspect-[16/9] overflow-hidden bg-bg-elev md:aspect-auto md:min-h-[280px]">
                   <Image
                     src={item.image}
                     alt={item.imageAlt}
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
-                    className={
-                      item.shot === "object" ? "object-contain p-6" : "object-cover"
-                    }
+                    className="object-cover"
                   />
                 </div>
                 <div className="flex flex-col justify-center p-8 md:p-10">

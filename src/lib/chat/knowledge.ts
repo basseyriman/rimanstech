@@ -3,6 +3,8 @@ import {
   caseStudies,
   companyPillars,
   engineeringOffers,
+  eventPageHref,
+  events,
   principles,
   processSteps,
   products,
@@ -139,6 +141,26 @@ Young AI Explorers: one product, two editions. Book on Amazon at ${site.amazonBo
 
 AI Quest: two editions. Digital live at ${site.aiQuest}. Physical Engineer Edition: 240 cards, ready and available. Landing printed in the box: /ai-quest. Physical enquiries via /contact?intent=ai-quest. Do not invent a physical store URL.
 
+EVENTS
+Call them events, not news. Tickets are on Eventbrite — never invent a ticket price, a guest list, a capacity number, or that an event is sold out.
+${events
+  .map(
+    (e) => `
+${e.listingTitle}
+House page: ${eventPageHref(e)}
+Date: ${e.dateLabel}, ${e.timeLabel}${e.doorsLabel ? `, ${e.doorsLabel}` : ""}
+Venue: ${e.venueName}, ${e.venueBuilding}, ${e.street}, ${e.city} ${e.postcode}
+Admission: ${e.admissionLabel}. ${e.ageLabel}.
+Tickets: ${e.ticketUrl}
+Product: ${e.productHref}
+${e.body.join(" ")}
+Agenda:
+${e.agenda.map((item) => `- ${item.time} ${item.title}: ${item.text}`).join("\n")}
+`,
+  )
+  .join("\n")}
+If asked how to attend AI Quest London, send them to the Eventbrite URL above or /events/ai-quest-london. Complimentary food and drinks are included; further refreshments can be bought at the bar. No coding required.
+
 RESEARCH / RIMANSTECH LABS
 AlzDetect dedicated page: /research/alzdetect
 Live research platform: ${alzdetect.liveUrl}
@@ -170,12 +192,15 @@ ${r.liveUrl ? `Live: ${r.liveUrl}` : ""}
 
 SITE MAP
 - / — home (products, then selected work, then research)
-- /products — RimansTech products
-- /products/alzdetect — AlzDetect
-- /products/voicedress — VoiceDress
+- /products — RimansTech products. Photograph cards for Pointly and VoiceDress open the live sites (gopointly.com, voicedress.com) in a new tab. AlzDetect, Young AI Explorers, and AI Quest cards stay on RimansTech house pages. Footer, sitemap, and house pages remain internal.
+- /products/alzdetect — AlzDetect (not a diagnostic product)
+- /products/pointly — Pointly house page; the product photograph on /products opens gopointly.com
+- /products/voicedress — VoiceDress house page; the product photograph on /products opens voicedress.com
 - /products/young-ai-explorers — Young AI Explorers (book and platform)
 - /products/young-ai-explorer — redirects to /products/young-ai-explorers
 - /ai-quest — AI Quest landing (printed in the physical box)
+- /events — studio events
+- /events/ai-quest-london — AI Quest London playtest, 13 November 2026. Tickets on Eventbrite.
 - /products/ai-quest — redirects to /ai-quest
 - /research — RimansTech Labs
 - /research/alzdetect — AlzDetect
